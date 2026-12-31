@@ -1,0 +1,1835 @@
+---
+tags:
+  - cbpr/arsip
+edisi: "SR 2026"
+halaman_awal: 597
+halaman_akhir: 648
+msg_def: "camt.053.001.08"
+biz_svc: "swift.cbprplus.04"
+---
+
+# Sumber camt.053
+
+Kembali ke [[camt.053]] · [[Peta materi]] · [[Versi dan perubahan]]
+
+> [!warning] Cara membaca ekstrak
+> Teks Inggris untuk pencarian, diambil otomatis dari PDF pengguna. Urutan kotak, kolom, warna, gambar, tanda hapus, panah dan batas Min/Max dapat hilang atau bergeser. Klik tautan PDF di tiap bagian untuk memeriksa diagram dan redaksi asli. Gunakan profil resmi sebelum mengubah validator.
+
+## H0597
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=597|PDF 597]] · [[camt.053#Sumber pemeriksaan periode|Sumber pemeriksaan periode]]
+
+**camt.053**
+
+```text
+camt.053
+Bank to Customer
+Statement
+597
+```
+
+## H0598
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=598|PDF 598]] · [[camt.053#Sumber pemeriksaan periode|Sumber pemeriksaan periode]]
+
+**camt.053 Bank to Customer Account Statement**
+
+```text
+camt.053 Bank to Customer Account Statement
+camt.053
+Group Header
+Statement
+The Bank To Customer Statement
+message is sent by the account
+servicer to an account owner or to a
+party authorised by the account owner
+to receive the message. It is used to
+inform the account owner, or
+authorised party, of the entries booked
+to the account, and to provide the
+owner with balance information on the
+account at a given point in time
+The Bank to CustomerAccount Statement is restricted to a single
+account statements per InterAct message (100,000 bytes)
+This message must be bilaterally agreed between the Account
+Servicing Institution and the Account owner, and is establish by an
+RMA business profile.
+598
+```
+
+## H0599
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=599|PDF 599]] · [[camt.053#Sumber pemeriksaan periode|Sumber pemeriksaan periode]]
+
+**High-Level Bank to Customer Statement (camt.053)**
+
+```text
+High-Level Bank to Customer Statement (camt.053)
+Role of the CreditorAgent and Creditor in the payment changes by description in the Bank to Customer Statement
+message to Account Servicer and Account Owner. Whereby the statement is send by the Account Servicer to the Account
+Owner and or authorised party. This message is used to inform the account owner, or authorised party, of the entries
+booked to the account, and to provide the owner with balance information on the account at a given point in time.
+pacs.008
+pacs.002
+pacs.008
+camt.053
+camt.053
+camt.053
+camt.053
+A B C
+camt.053
+599
+```
+
+## H0600
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=600|PDF 600]] · [[camt.053#Sumber pemeriksaan periode|Sumber pemeriksaan periode]]
+
+**High-Level camt.053 basic translation to the legacy MT 940**
+
+```text
+High-Level camt.053 basic translation to the legacy MT 940
+Like the legacy MT Statement messages, the camt.053 Bank to Customer Account Statement is constrained in CBPR+ by
+the FINplus service’s message size. Account Owner who needs to translate the camt.053 into the legacy MT 940 format
+has several considerations for the Account Serving Institution.
+Statement Pagination
+Account (Identification)
+needed to create MT 940 Field 28C Sequence Number
+600
+Legal Sequence Number needed to create MT 940 Field 28C Statement Number
+needed to create MT 940 Field 25a Account Identification
+Statement Identification needed to create MT 940 Field 20 Transaction Reference Number
+Balance Type
+OPBD (with no Sub Type INTM)
+OPBD (with Sub Type INTM)
+needed to create MT 940 Field 60F (first) Opening Balance
+needed to create MT 940 Field 60M (intermediate) Opening Balance
+Balance Type
+CLBD (with no Sub Type INTM)
+CLBD (with Sub Type INTM)
+needed to create MT 940 Field 62F (final) Closing Balance
+needed to create MT 940 Field 62M (intermediate) Closing Balance
+MT ISO
+ISO 20022 message element MT Field Name & (Tag option)
+Entry used to create MT 940 Field 61 Statement Line
+Note up to 190 Entry occurrences will translate into a basic MT 940
+(inside of the existing MT 940 message size)
+```
+
+## H0601
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=601|PDF 601]] · [[camt.053#Sumber pemeriksaan periode|Sumber pemeriksaan periode]]
+
+**High-Level MT 935 basic mapping to the camt.053**
+
+```text
+601
+ISO
+ISO 20022 message element
+MT
+MT Field Name & (Tag option)
+➢ Transaction Reference Number (Field 20)
+Sequence
+➢ Further Identification (Field 13C)
+➢ Account Identification (Field 25)
+➢ Effective Date of New Rate (Field 30)
+➢ New Interest Rate (Field 37H)
+➢ Sender To Receiver Information (Field 72)
+Note - various other elements are mandatory in the camt.053 which are not derived from the payment instruction including; Message Identification, Creation Date Time, Statement Identification, Statement
+Pagination, Balance, Credit Debit Indicator, Status, Bank Transaction Code/.. often these data elements and potentially other optional elements will be generated by the bank application when creating the
+reporting message.
+➢ Group Header / Message Identification
+➢ Statement / Account / Identification
+➢ Statement / Interest / From Date
+➢ Statement / Interest / Rate
+NOT MAPPED
+High-Level MT 935 basic mapping to the camt.053
+Interest rate changes on an account can be communicated using the camt.053. An Account Serving Institution who is
+considering the camt.053 to communicate such rate changes to the Account Owner may find the following comparison
+against the legacy MT 935 useful. However, compared the camt.053 to legacy MT, using the camt.053 is like combining
+the information of both the MT 935 and MT 940 together into one message.
+NOT MAPPED
+```
+
+## H0602
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=602|PDF 602]] · [[camt.053#Pengiriman|Pengiriman]]
+
+**Group Header**
+
+```text
+Group Header
+602
+```
+
+## H0603
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=603|PDF 603]] · [[camt.053#Pengiriman|Pengiriman]]
+
+**camt.053 Bank to Customer Account Statement - Message Identification**
+
+```text
+camt.053 Bank to Customer Account Statement - Message Identification
+Each ISO 20022 cash management reporting message has a Message Identification element,
+located in the Group Header. This 35 character identifier is a point-to-point reference used to
+unambiguously identify the message.
+For Cash Management (camt) messages the Message Identification has no exact equivalent in
+the legacy MT Customer Statement message. However, the Transaction Reference Number
+(Field 20) could be considered a similar comparison.
+Group Header Message Identification
+603
+```
+
+## H0604
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=604|PDF 604]] · [[camt.053#Pengiriman|Pengiriman]]
+
+**camt.053 Bank to Customer Account Statement – Creation DateTime**
+
+```text
+camt.053 Bank to Customer Account Statement – Creation DateTime
+CBPR+ usage guidelines mandate the time zone that the time represents as an offset
+against Universal Time Coordinated (UTC):
+Local time with UTC offset YYYY-MM-DDThh:mm:ss.sss+/-hh:mm
+➢ For example: 2002-10-10T12:00:00-05:00 (noon/midday on 10 October 2002,
+Central Daylight Savings Time as well as Eastern Standard Time in the U.S.)
+10
+All CBPR+ time elements need offset against UTC. Milliseconds are
+optional.
+Group Header Creation Date Time
+604
+```
+
+## H0605
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=605|PDF 605]] · [[camt.053#Pengiriman|Pengiriman]]
+
+**camt.053 Bank to Customer Account Statement – Message Recipient**
+
+```text
+camt.053 Bank to Customer Account Statement – Message Recipient
+The Bank to Customer Statement Message Recipient nested element provides details of the party
+authorised by the Account Owner to receive the Account Statement.
+This element should only be used to identify the Message Recipient when different from the account
+owner, which is implied by the usage of COPY in the Copy Duplicate Indicator within the nested
+Statement element.
+Group Header Message Recipient
+Name
+Postal Address
+Identification
+Contact Details
+Min 0 – Max 1
+Where Message Recipient is used the nested:
+• Name
+• Postal Address
+• Identification
+• Contact Details
+may be used to capture information related to this party.
+Min 0 – Max 1
+Min 0 – Max 1
+Min 0 – Max 1
+Min 0 – Max 1
+605
+```
+
+## H0606
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=606|PDF 606]] · [[camt.053#Pengiriman|Pengiriman]]
+
+**camt.053 Bank to Customer Account Statement – Original Business Query**
+
+```text
+camt.053 Bank to Customer Account Statement – Original Business Query
+The Bank to Customer Statement Original Business Query element identifies a query to generate a
+report, for example a camt.060 Account Reporting Request.
+Where Original Business Query is used the original Message identification (i.e.,
+the message identification of the camt.060 message) is required.
+Original Message Name identification and Original Creation Date Time may also be
+provided.
+Min 1 – Max 1
+Min 0 – Max 1
+Group Header Original Business Query
+Message Identification
+Min 0 – Max 1
+?
+Message Name Identification
+Creation Date Time
+Min 0 – Max 1
+606
+```
+
+## H0607
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=607|PDF 607]] · [[camt.053#Pengiriman|Pengiriman]]
+
+**camt.053 Bank to Customer Account Statement – Additional Information**
+
+```text
+camt.053 Bank to Customer Account Statement – Additional Information
+The Bank to Customer Statement Additional Information element represents further details related to
+the account statement.
+Where the camt.053 is used for various end of cycle statement reporting
+(statement periods) the follow codes may be used to distinguish the
+different camt.053 usage:
+/EODY/ for End of Day - Daily Statement
+/EOWK/ for End of Week - Weekly Statement
+/EOMH/ for End of Month - Monthly Statement
+/EOYR/ for End of Year - Yearly Statement
+Group Header Additional Information
+Min 0 – Max 1
+Additional Information is a textual element restricted in CBPR+ to 500
+characters.
+607
+```
+
+## H0608
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=608|PDF 608]] · [[camt.053#Satu laporan logis|Satu laporan logis]]
+
+**Statement**
+
+```text
+Statement
+608
+```
+
+## H0609
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=609|PDF 609]] · [[camt.053#Satu laporan logis|Satu laporan logis]]
+
+**camt.053 Bank to Customer Account Statement - Statement**
+
+```text
+camt.053 Bank to Customer Account Statement - Statement
+The Bank to Customer Account Statement Statement nested element reports information related to an
+account, most typically associated with account balances, and accounting entries (where entries have
+been processed on the account).
+Statement
+Min 1 – Max 1
+The Statement element has been restricted to one statements. To report additional
+account statements to the Account Owner this would need to occur via a separate
+message in a similar way to the legacy MT 940 or MT 950.
+609
+It should also be noted the Account Statement message is modelled identically to the
+Account Report (camt.052) therefore where an intraday transaction report is used the
+content can be capture identically to the statement at the close of the business day, in
+the Account Statement (camt.053)
+```
+
+## H0610
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=610|PDF 610]] · [[camt.053#Satu laporan logis|Satu laporan logis]]
+
+**camt.053 Bank to Customer Account Statement – Statement sent over multiple messages**
+
+```text
+camt.053 Bank to Customer Account Statement – Statement sent over multiple messages
+Similar to the legacy MT Statement messages the camt.053 Bank to Customer
+Account Statement is constrained in CBPR+ by the FINplus service’s message
+size. Consideration therefore need to be given to identifying; the statement
+order, the statement correlation and the last statement page.
+D
+camt.053 1
+camt.053 2
+camt.053 3
+Balance Sub Type code INTM is essential for identifying Interim Opening and Interim Closing balances in a statement sent over more than
+one message. Balance Type OPBD and CLBD without Sub Type code identify the first (OPBD) and last (CLBD) statement page..
+Statement Pagination Statement Pagination, Last Page Indicator
+Balance Type CLBD (with no Sub Type INTM)
+1 Statement Pagination
+Page 1
+Last Page No
+Electronic Sequence Number 16
+Legal Sequence Number 3
+Account
+Id 12345
+Currency EUR
+Balance
+OPBD (Opening Booked)
+CLBD (Closing Booked)
+Sub Type INTM (Interim)
+2 Statement Pagination
+Page 2
+Last Page No
+Electronic Sequence Number 16
+Legal Sequence Number 3
+Account
+Id 12345
+Currency EUR
+Balance
+OPBD (Opening Booked)
+Sub Type INTM (Interim)
+CLBD (Closing Booked)
+Sub Type INTM (Interim)
+3 Statement Pagination
+Page 3
+Last Page Yes
+Electronic Sequence Number 16
+Legal Sequence Number 3
+Account
+Id 12345
+Currency EUR
+Balance
+OPBD (Opening Booked)
+Sub Type INTM (Interim)
+CLBD Closing Booked
+Statement Order: identifying the order in
+which statements should be processed or
+reconstituted. Options:
+Statement Correlation: identifying
+statement which relate to each other for a given
+statement period. Options:
+Last Statement: identifying when no further
+statements for a given period are expected i.e.
+period statement in finalised. Options:
+Closing Interim
+=
+Opening Interim
+of next statement
+Closing Interim
+=
+Opening Interim
+of next statement
+610
+Legal Sequence Number
+Electronic Sequence Number
+Account (Identifier and Currency)
+```
+
+## H0611
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=611|PDF 611]] · [[camt.053#Satu laporan logis|Satu laporan logis]]
+
+**camt.053 Bank to Customer Account Statement - Identification**
+
+```text
+camt.053 Bank to Customer Account Statement - Identification
+The Bank to Customer Statement message Identification provides a mandatory element to identify the
+statement
+Unique reference assigned by the account servicer to
+unambiguously identify the account statement. Directly
+comparable with the Transaction Reference Number
+(Field 20) of the legacy MT statement message.
+Min 1 – Max 1
+Statement Identifier
+611
+```
+
+## H0612
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=612|PDF 612]] · [[camt.053#Satu laporan logis|Satu laporan logis]]
+
+**camt.053 Bank to Customer Account Statement – Statement Pagination**
+
+```text
+camt.053 Bank to Customer Account Statement – Statement Pagination
+The Bank to Customer Statement message Statement Pagination element provides the page number of
+the statement.
+Min 1 – Max 1
+Statement Statement Pagination
+Page Number
+Last Page indicator
+Statement Pagination includes the Page Number and Last Page indicator
+elements.
+For example a Page Number of 2 represents the current account statement, being the
+second page of the and implying a previous account statement page had been sent.
+The Last Page indicator further implies whether more pages are expected
+Min 1 – Max 1 Min 1 – Max 1
+612
+Note: Where Page Number is equal to 1 a Balance Type OPBD (Opening Booked) must be provided,
+without a sub type of INTM (Interim). Whereas if the Page Number is greater than 1 a Balance Type
+OPBD (Opening Booked) must be provided, with a sub type of INTM (Interim).
+Where Last Page Indicator is true a Balance Type CLBD (Closing Booked) must be provided, without
+a sub type of INTM (Interim). Whereas if the Last Page Indicator is false a Balance Type CLBD
+(Closed Booked) must be provided, with a sub type of INTM (Interim).
+```
+
+## H0613
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=613|PDF 613]] · [[camt.053#Urutan|Urutan]]
+
+**camt.053 Bank to Customer Account Statement - Electronic Sequence Number**
+
+> [!warning] Periksa [[Versi dan perubahan]] serta gambar asli sebelum menyimpulkan aturan.
+
+```text
+camt.053 Bank to Customer Account Statement - Electronic Sequence Number
+The mandatory element Electronic Sequence Number in the Bank to Customer Statement message allows
+the Account Servicer to assign a number to each statement which should increment by 1 for each electronic
+statement report sent.
+This element allows easy recognition of the statement order, equivalent to the legacy Field
+28C Statement Number. The sequence should increment for each camt.053 electronic
+statement sent to the Account Owner or Authorised Party this number must be the same
+value where the statement continues over multiple pages (Statement Pagination) of the
+statement for a give account on a given day.
+Should this sequence number be reset by the Account Servicer, this should not occur
+more frequently than once a year. Likewise, this 18 digit counter could be incremented to
+its maximum value before it’s reset.
+1
+2
+3
+45
+Min 1 – Max 1
+The use of Electronic Sequence Number and the sequence reset logic should be
+bilaterally agreed been the Account Servicer and the Account Owner.
+Statement Electronic Sequence Number
+613
+U
+```
+
+## H0614
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=614|PDF 614]] · [[camt.053#Urutan|Urutan]]
+
+**camt.053 Bank to Customer Account Statement - Reporting Sequence**
+
+```text
+camt.053 Bank to Customer Account Statement - Reporting Sequence
+The Bank to Customer Statement message Reporting Sequence specifies the choice of identification
+sequences. This can be used as an alterative to the Statement Pagination or Electronic Sequence Number
+as a way to identify the statement order, which is not confined to numeric values.
+Min 0 – Max 1
+Statement Report Sequence
+614
+camt.060
+camt report
+The Reporting Sequence may be provided in the camt.060
+Account Reporting request to specify, for example, a range of
+Statements to be sent. More traditionally Account Statements
+are generated automatically on an end of day cycle.
+Where used the Reporting Sequence mandate a choice of nested element:
+• From Sequence identifies the start of a sequence range.
+• To Sequence identifies the end of a sequence range.
+• From To Sequence identifies the start and end of a sequence range.
+• Equal Sequence identifies a sequence.
+• Not Equal Sequence identifies a sequence to be excluded.
+Min 1 – Max 1
+Min 1 – Max 1
+Min 1 – Max *
+Min 1 – Max *
+Min 1 – Max *
+A B
+C D
+```
+
+## H0615
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=615|PDF 615]] · [[camt.053#Urutan|Urutan]]
+
+**camt.053 Bank to Customer Account Statement - Legal Sequence Number**
+
+```text
+camt.053 Bank to Customer Account Statement - Legal Sequence Number
+The Bank to Customer Statement message Legal Sequence Number allows the Account Servicer to assign
+a number to each statement which should increment by 1 for each statement report sent.
+Min 0 – Max 1
+Where the statement is reported using multiple camt.053 messages for a given statement
+period the Legal Sequence Number must be the same number in each statement
+message, as it can be used to correlate the statements.
+Where a paper statement is a legal requirement, it may have a number different from the
+electronic sequential number. In this case the Legal Sequence Number element
+represents the sequence number of the paper statement.
+Statement Legal Sequence Number
+615
+U
+```
+
+## H0616
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=616|PDF 616]] · [[camt.053#Urutan|Urutan]]
+
+**camt.053 Bank to Customer Account Statement - Creation Date Time**
+
+```text
+camt.053 Bank to Customer Account Statement - Creation Date Time
+CBPR+ usage guidelines mandate the time zone that the time represents as an offset
+against Universal Time Coordinated (UTC):
+Local time with UTC offset YYYY-MM-DDThh:mm:ss.sss+/-hh:mm
+➢ For example: 2002-10-10T12:00:00-05:00 (noon/midday on 10 October 2002,
+Central Daylight Savings Time as well as Eastern Standard Time in the U.S.)
+10
+All CBPR+ time elements need offset against UTC. Milliseconds are
+optional.
+Statement Creation Date Time
+616
+```
+
+## H0617
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=617|PDF 617]] · [[camt.053#Urutan|Urutan]]
+
+**camt.053 Bank to Customer Account Statement – From To Date**
+
+```text
+camt.053 Bank to Customer Account Statement – From To Date
+CBPR+ usage guidelines mandate the time zone that the time represents as an offset
+against Universal Time Coordinated (UTC):
+Local time with UTC offset YYYY-MM-DDThh:mm:ss.sss+/-hh:mm
+➢ For example: 2002-10-10T12:00:00-05:00 (noon/midday on 10 October 2002,
+Central Daylight Savings Time as well as Eastern Standard Time in the U.S.)
+All CBPR+ time elements need offset against UTC. Milliseconds are
+optional.
+The Bank to Customer Statement message From to Date allows the Account Servicer to specify the start
+date time and end date time applicable to the statement.
+Where From to Date is used the From Date Time and To Date Time become mandatory elements.
+Min 0 – Max 1
+10
+Min 1 – Max 1 Min 1 – Max 1
+Statement
+From to Date
+To Date Time
+617
+```
+
+## H0618
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=618|PDF 618]] · [[camt.053#Asal dan akun|Asal dan akun]]
+
+**camt.053 Bank to Customer Account Statement – Copy Duplicate Indicator**
+
+```text
+camt.053 Bank to Customer Account Statement – Copy Duplicate Indicator
+The Bank to Customer Statement message Copy Duplicate Indicator is used as a choice to identify
+additional statement from the original sent to the Account Owner.
+COPY
+DUPL
+CODU
+Min 0 – Max 1
+COPY is used when a copy of the statement is sent to an Authorised Third Party, such as
+a company head office, parent entity, or an institution providing additional service such as
+liquidity sweeping or statement consolidation.
+DUPL is used when a duplicate of the statement is sent to the Account Owner, this
+resubmission may have been requested using the camt.060 or an alternative channel
+such as via internet banking or customer service request.
+CODU is used when a duplicate of a statement copy is sent to an Authorised Third Party,
+this resubmission may have been requested using the camt.060 or an alternative channel
+such as via internet banking or customer service request. It may also be requested by the
+Account Owner on behalf of the Authorised Third Party, depending on the arrangement in
+place with the Account Servicer.
+Statement Copy Duplicate Indicator
+618
+```
+
+## H0619
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=619|PDF 619]] · [[camt.053#Asal dan akun|Asal dan akun]]
+
+**camt.053 Bank to Customer Account Statement – Reporting Source**
+
+```text
+camt.053 Bank to Customer Account Statement – Reporting Source
+The Bank to Customer Statement message Reporting Source allows the Account Servicer to define the
+source of the statement, typically associated with an application.
+Min 0 – Max 1
+Reporting Source utilises the external Reporting Source code list. For example ACCT
+represents a statement or report based on accounting data, whereas DEPT represents a
+cash or deposit system.
+Where the source of the statement is functionally required by the consumer of the
+statement i.e., the Account Owner or Authorised Third Party, the codes used should be
+bilaterally agreed.
+Statement Reporting Source
+619
+```
+
+## H0620
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=620|PDF 620]] · [[camt.053#Asal dan akun|Asal dan akun]]
+
+**camt.053 Bank to Customer Account Statement - Account**
+
+```text
+camt.053 Bank to Customer Account Statement - Account
+Account
+The Bank to Customer Statement message Account provides nested elements to identify the account for
+which debit and credit entries have been made. The following two mandatory elements are nested beneath
+Account.
+Min 1 – Max 1
+Statement Account
+a unique Identification for the account, between the
+Account Servicer and Account Owner. The element is
+further nested by choice of IBAN or Other to capture the
+account.
+Min 1 – Max 1
+Identification
+Currency
+The Currency for which the account is held. This is
+identified using the three characters ISO currency
+code.
+Min 1 – Max 1
+620
+```
+
+## H0621
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=621|PDF 621]] · [[camt.053#Asal dan akun|Asal dan akun]]
+
+**camt.053 Bank to Customer Account Statement - Account (continued)**
+
+```text
+In an account concentrator use case, this element should be utilised to capture the
+account servicer details.
+camt.053 Bank to Customer Account Statement - Account (continued)
+Account
+The Bank to Customer Statement message mandatory Account also provides a number of optional nested
+element to identify the account for which debit and credit entries have been made.
+Name
+The Name of the Account, as Assigned by the servicing
+institution.
+Min 1 – Max 1 Min 0 – Max 1
+Statement Account
+An element which may either use an external ISO Cash Account Type code or
+a proprietary code. It is used to identifier a particular type of account. Type
+A nested element which contains a Proxy Identifier
+together with the Proxy Type represented by either use an
+external ISO Proxy Account Type code or a proprietary
+code.
+Proxy
+A nest element that contains the Party that legally owns the
+account. Owner
+A nested element which identifies the Financial Institution who manages
+the account, booking entries, balances etc. Servicer
+621
+```
+
+## H0622
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=622|PDF 622]] · [[camt.053#Asal dan akun|Asal dan akun]]
+
+**camt.053 Bank to Customer Account Statement – Related Account**
+
+```text
+camt.053 Bank to Customer Account Statement – Related Account
+The Bank to Customer Statement message Related Account allows the identification of a related parent
+account for the account statement. For example, sweeping, pooling or virtual account for which the statement
+is produced can identify the parent account they hierarchically relate to.
+Min 0 – Max 1
+Statement Related Account
+When Related Account is utilized, like Account, the Identification and Currency
+element become mandatory.
+Additionally the nested Type element, Name and nested Proxy element are optionally
+available.
+Min 1 – Max 1 Min 1 – Max 1
+Min 0 – Max 1 Min 0 – Max 1 Min 0 – Max 1
+Type
+Identification
+Currency
+Name
+Proxy
+Related Account uses a variety of common elements described in more detail
+within the Account section.
+622
+```
+
+## H0623
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=623|PDF 623]] · [[camt.053#Asal dan akun|Asal dan akun]]
+
+**camt.053 Bank to Customer Account Statement – Interest**
+
+```text
+camt.053 Bank to Customer Account Statement – Interest
+The Bank to Customer Statement message Interest provides interest information that applies to the account.
+Min 0 – Max *
+Statement Interest
+Interest
+Reason
+An element which may either use an embedded ISO Interest Type code; INDY
+(Intraday) OVRN (Over Night) or a proprietary code. It is used to identifier a
+particular interest type.
+The optional Reason for which interest is applied.
+The type of interest Rate defined as a Percentage and in an
+Other form. Validity Range optionally defines an Amount, Credit
+Debit Indicator and Currency.
+The date range for which interest has been calculated.
+From Date Time and To Date Time must be representing
+when using this element.
+Provides details on any tax applied to the Interest. Where optional
+Identification describes the tax levied, additionally with a Rate and or
+Amount as necessary.
++
+-
+Type
+Rate
+From
+To
+Date
+Tax
+623
+Note interest reported on an account is
+commonly associated to the legacy MT 935
+```
+
+## H0624
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=624|PDF 624]] · [[camt.053#Memeriksa saldo|Memeriksa saldo]]
+
+**camt.053 Bank to Customer Account Statement - Balance**
+
+```text
+Balance
+camt.053 Bank to Customer Account Statement - Balance
+Balance amount.
+Embedded code CRDT (Credit balance) DBIT (Debit balance)
+The Bank to Customer Statement message mandatory Balance provides nested element to define the
+account balance at a specific point in time. The following four elements nested beneath Balance are
+mandatory
+A nested element which may either use an external ISO Balance Type
+code or a proprietary code. For example, OPAV – Opening Available.
+Additionally, a Sub Type represented by either use an external ISO
+Balance Sub Type code or a proprietary code, may be used.
+The Balance element is unlimited (Max *) whereby more that one Type of
+balance may be reported
+A nested element representing the Date and the DateTime (with UTC
+offset) of the balance
+Min 1 – Max *
+Min 1 – Max 1
+Statement Balance
+Type
+Amount
+Credit
+Debit
+Indicator
+Date
+Balance Sub Type code INTM is essential for identifying opening and closing
+balances in a statement sent over more than one message.
+624
+```
+
+## H0625
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=625|PDF 625]] · [[camt.053#Memeriksa saldo|Memeriksa saldo]]
+
+**camt.053 Bank to Customer Account Statement – Balance Type code**
+
+```text
+camt.053 Bank to Customer Account Statement – Balance Type code
+Code
+Sub
+Type
+Name Definition
+MT 940
+Comparison
+CLAV ClosingAvailable Closing balance of amount of money that is at the disposal of the account owner on the date specified. Field 64
+CLBD
+ClosingBooked
+Balance of the account at the end of the pre-agreed account reporting period. It is the sum of the opening booked balance at the beginning
+of the period and all entries booked to the account during the pre-agreed account reporting period.
+Field 62F
+INTM ClosingBooked (Interim)
+Interim Balance of the account at the end of the pre-agreed account reporting page. It is the sum of the opening booked
+balance at the beginning of the period and all entries booked to the account during the pre-agreed account reporting page.
+Field 62M
+FWAV ForwardAvailable Forward available balance of money that is at the disposal of the account owner on the date specified. Field 65
+INFO Information Balance for informational purposes. No equivalent
+ITAV InterimAvailable
+Available balance calculated in the course of the account servicer's business day, at the time specified, and subject to further changes
+during the business day. The interim balance is calculated on the basis of booked credit and debit items during the calculation time/period
+specified.
+No equivalent
+ITBD InterimBooked
+Balance calculated in the course of the account servicer's business day, at the time specified, and subject to further changes during the
+business day. The interim balance is calculated on the basis of booked credit and debit items during the calculation time/period specified.
+No equivalent
+OPAV OpeningAvailable Opening balance of amount of money that is at the disposal of the account owner on the date specified. No equivalent
+OPBD
+OpeningBooked
+Book balance of the account at the beginning of the account reporting period. It always equals the closing book balance from the previous
+report.
+Field 60F
+INTM OpeningBooked (Interim)
+Interim Book balance of the account at the beginning of the account reporting page. It always equals the closing book
+balance from the previous report page.
+Field 60M
+PRCD PreviouslyClosedBooked
+Balance of the account at the previously closed account reporting period. The opening booked balance for the new period has to be equal
+to this balance.
+Usage: the previously booked closing balance should equal (inclusive date) the booked closing balance of the date it references and equal
+the actual booked opening balance of the current date.
+Field 60F
+XPCD Expected
+Balance, composed of booked entries and pending items known at the time of calculation, which projects the end of day balance if
+everything is booked on the account and no other entry is posted.
+No equivalent
+Balance Type code are used within the nested Balance element to represent the type/s of balance being
+reported. In comparison the legacy MT 940 utilizes different Fields and Tag options to represent a number of
+these Balance Types. The below extract from the externalised ISO Balance Type code list compares the code
+with the population of the equivalent information in the Legacy MT 940 Customer Statement.
+Statement Balance Type
+Take me to an implementation example involving Balance Type codes 625
+```
+
+## H0626
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=626|PDF 626]] · [[camt.053#Memeriksa saldo|Memeriksa saldo]]
+
+**camt.053 Bank to Customer Account Statement – Balance (continued)**
+
+```text
+camt.053 Bank to Customer Account Statement – Balance (continued)
+The Bank to Customer Statement message mandatory Balance also provides the optional set of nested
+element to define a Credit Line
+The true/false Boolean of Included to clearly determine whether the Credit Line Amount is
+included in the balance is mandatory in the set of Credit Line element.
+Additionally, the following optional nested element may be used to identify:
+• The Type of Credit Line, which may either use an external ISO Credit Line Type
+code or a proprietary code.
+• A set of elements to provide Credit Line details
+• The Amount (Currency and Amount) of the Credit Line
+• The Date (nested as Date, DateTime) of the Credit Line, provided to distinguish
+where multiple Credit Line exist.
+The Credit Line element is unlimited (Max *) whereby more that one Credit Line
+may be reported, the Date becomes an important element to distinguish between
+different Credit Lines.
+Min 1 – Max *
+Statement Balance
+The final optional nested element within Balance is the Availability of the booked amount i.e., when it is available to be
+accessed.
+Credit Line
+Type
+Amount
+Credit Debit Indicator
+Date
+Availability
+Min 0 – Max *
+626
+```
+
+## H0627
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=627|PDF 627]] · [[camt.053#Memeriksa saldo|Memeriksa saldo]]
+
+**camt.053 Bank to Customer Account Statement – Transaction Summary**
+
+```text
+camt.053 Bank to Customer Account Statement – Transaction Summary
+The Bank to Customer Statement message optional Transaction Summary provides a set of nested element
+to summarize entry information. Where the statement is reported using multiple camt.053 messages for a
+given statement period the Transaction Summary should only be included on the opening Statement message
+(Balance Type OPBD with no Balance Sub Type) summarizing the whole Statement Report (entire statement period) This
+aligns with the Common Global Implementation (CGI) where a Transaction Summary, if provided, would appear before the first
+Entry elements.
+The Total Entries Per Bank Transaction Code element is unlimited (Max *)
+whereby more that one Bank Transaction Code may be summarised.
+Min 0 – Max 1
+Statement Transaction Summary
+Total Credit Entries
+Total Entries
+Total Debit Entries
+Total Entries per Bank
+Transaction Code
+Each of the following element allow an optional total of entries either as a Number of
+Entries and or as a Sum.
+➢ Total Entries
+➢ Total Credit Entries
+➢ Total Debit Entries
+➢ Total Entries Per Bank Transaction Code
+In addition to the Number of Entries and Sum, the Total Entries Per Bank Transaction
+Code requires the Bank Transaction Code element and optionally allows a variety of
+other optional elements.
+Min 0 – Max *
+Min 1 – Max 1
+627
+```
+
+## H0628
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=628|PDF 628]] · [[camt.053#Membaca baris|Membaca baris]]
+
+**camt.053 Bank to Customer Account Statement – Entry**
+
+```text
+camt.053 Bank to Customer Account Statement – Entry
+The Bank to Customer Statement message optional Entry provides a significant variety of nested elements to
+represent the details associated with each Entry. For active accounts which have entries posted across them,
+this set of nested elements is arguably the most relevant for the account owner and in many way is comparable
+with the MT 940 Field 61 Statement Line.
+Min 0 – Max *
+Unlike the legacy MT Statement
+messages, the camt.053 has a
+number of dedicated elements to
+capture a variety of entry level
+data.
+It also has a number of
+enhancements on the legacy MT
+Statement message where parties
+in the payment and customer
+remittance information, as
+examples, can provided to the
+Account Owner.
+Statement Entry
+Entry
+Reference
+Min 0 – Max 1
+Amount
+Min 1 – Max 1
+Credit
+Debit
+Indicator
+Min 1 – Max 1
+Reversal
+Indicator
+Min 0 – Max 1
+Status
+Min 1 – Max 1
+Booking
+Date
+Min 0 – Max 1
+Value
+Date
+Min 1 – Max 1
+Account
+Servicer
+Reference
+Min 0 – Max 1
+Availability
+Min 0 – Max *
+Bank
+Transaction
+Code
+Min 1 – Max 1
+Commission
+Waiver
+Indicator
+Min 0 – Max 1
+Additional
+Information
+Indicator
+Min 0 – Max 1
+Amount
+Details
+Min 0 – Max 1
+Charges
+Min 0 – Max 1
+Technical
+Input
+Channel
+Min 0 – Max 1
+Interest
+Min 0 – Max 1
+Card
+Transactions
+Min 0 – Max 1
+Entry
+Details
+Min 0 – Max *
+Additional
+Statement
+Information
+Min 0 – Max 1
+628
+```
+
+## H0629
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=629|PDF 629]] · [[camt.053#Membaca baris|Membaca baris]]
+
+**camt.053 Bank to Customer Account Statement – Entry (continued)**
+
+```text
+camt.053 Bank to Customer Account Statement – Entry (continued)
+Statement Entry
+Entry
+Reference
+Unique reference for the booking entry, created by the Account Servicing Institution as a reference they
+assign to identify the entry posted to the account.
+Amount
+Mandatory element representing the currency and amount of the entry. This can be compared
+to Field 61 subfield 4 and 5 of the legacy MT 940.
+Min 1 – Max 1
+Credit
+Debit
+Indicator
+Mandatory element indicating whether the Amount entry is a DBIT (Debit) or CRDT (Credit) to
+the account. This can be compared to Field 61 subfield 3 of the legacy MT 940.
+Min 1 – Max 1
+Reversal
+Indicator
+Indicates whether the entry is a result of a reversal. for example, an entry related to a pacs.004
+Payment Return or reverses an error such as an incorrect value date applied to the entry.
+Where the Reversal Indicator is Yes, the Credit Debit Indicator should be the opposite of the
+original entry, for example original Credit Debit Indicator of CRDT would expect a reversal entry
+Credit Debit Indicator of DBIT. This can be compared to Field 61 subfield 3 of the legacy MT 940
+where a reversal code may be used.
+Min 0 – Max 1
+629
+Amount element within CBPR+ allows up to 18 digits unlike the payment messages. It allows entries reported for
+non CBPR+ transactions to be reported.
+Entry
+Reference
+Min 0 – Max 1
+```
+
+## H0630
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=630|PDF 630]] · [[camt.053#Membaca baris|Membaca baris]]
+
+**camt.053 Bank to Customer Account Statement – Entry (continued)**
+
+```text
+camt.053 Bank to Customer Account Statement – Entry (continued)
+Statement Entry
+Noting CBPR+ usage guidelines
+mandate the time zone that the
+Date Time represents as an
+offset against Universal Time
+Coordinated (UTC)
+Mandatory element representing the status using an external ISO Entry Status code for example BOOK is
+used to confirm the entry is booked.
+Status BOOK is the only status that can be reversed using the Reverse Indicator
+Status
+Min 1 – Max 1
+Mandatory choice of Date or Date Time the entry was posted to the Account. This can be
+compared to Field 61 subfield 2 of the legacy MT 940.
+Booking
+Date
+Min 0 – Max 1
+Mandatory choice of Date or Date Time the entry
+become available. This can be compared to Field 61
+subfield 1 of the legacy MT 940.
+Value
+Date
+Min 1 – Max 1
+Additional optional Reference typically assigned by the Account Servicer’s payment engine or
+accounting platform. This reference would be used to query an entry. This can be compared to
+Field 61 subfield 8 of the legacy MT 940.
+Account
+Servicer
+Reference
+Min 0 – Max 1
+Indicates when the booked amount is available i.e., when it is available to be accessed. Availability
+Min 0 – Max *
+630
+```
+
+## H0631
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=631|PDF 631]] · [[camt.053#Membaca baris|Membaca baris]]
+
+**camt.053 Bank to Customer Account Statement – Entry (continued)**
+
+```text
+camt.053 Bank to Customer Account Statement – Entry (continued)
+Statement Entry Bank Transaction Code
+Bank
+Transaction
+Code
+The Bank Transaction Code
+is designed to deliver a
+harmonized set of codes,
+which should be applied in
+bank-to-customer cash account
+reporting information. The bank
+transaction code information
+allows the account servicer to
+correctly report a transaction,
+which in its turn will help
+account owners to perform
+their cash management and
+reconciliation operations. Domain
+Family
+Sub-Family
+The structure of the Bank
+Transaction Code has three levels:
+Domain: Highest definition
+level to identify the sub-
+ledger. The domain defines
+the business area of the
+underlying transaction e.g.,
+payment, securities etc.)
+Family: Medium definition
+level e.g. type of payment;
+credit transfer, direct debit etc.
+Sub-family: Lowest definition
+level e.g. type of cheques;
+draft etc.
+Bank Transaction Codes are an
+external code set defined in the Bank
+Transaction Code combinations
+external code sets.
+Family
+Domain
+Sub Family
+Min 1 – Max 1
+631
+```
+
+## H0632
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=632|PDF 632]] · [[camt.053#Klasifikasi dan agregat|Klasifikasi dan agregat]]
+
+**camt.053 Bank to Customer Account Statement – Bank Transaction Code descriptions**
+
+```text
+camt.053 Bank to Customer Account Statement – Bank Transaction Code descriptions
+The description of Bank Transaction Codes are
+available to download from the ISO20022.org external
+code list page. These include the descriptions for
+Payments Domain Families and sub-families for both
+Received and Issued Credit Transfers.
+https://www.iso20022.org/external_code_list.page
+Min 1 – Max 1
+632
+```
+
+## H0633
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=633|PDF 633]] · [[camt.053#Klasifikasi dan agregat|Klasifikasi dan agregat]]
+
+**camt.053 Bank to Customer Account Statement – Bank Transaction Code combinations**
+
+```text
+Bank Transaction Code - all permitted combinations of the BTC code sets
+All codes in light grey are defined as the generic codes available for all Domains and Families
+Domain Family SubFamily
+D o m
+a i n
+C
+o d e
+E x t e r n a l B
+a n k T r a n s a c t i o n D o m
+a i n 1 C o d e
+F a m
+i l y C o d e
+E x t e r n a l B
+a n k T r a n s a c t i o n F a m
+i l y 1 C
+o d e
+S u b F a m
+i l y C
+o d e
+E x t e r n a l B
+a n k T r a n s a c t i o n S u b F a m
+i l y 1 C o d e
+S t a t u s
+S t a t u s D
+a t e
+Payments Issued Credit Transfers Cross-Border Credit Transfer PMNT ICDT XBCT New 27/4/2009
+Payments Received Credit
+Transfers
+Cross-Border Credit Transfer PMNT RCDT XBCT New 27/4/2009
+camt.053 Bank to Customer Account Statement – Bank Transaction Code combinations
+Bank Transaction Codes are an external code set defined in the Bank Transaction Code combinations external
+code sets.
+As an example a debit statement transaction which relates to a cross-border payment initiated from an account
+would be represented by:
+Domain Family Sub-Family
+PMNT (Payment) ICDT (Issued Credit Transfer) XBCT (Cross-Border Credit Transfer
+633
+```
+
+## H0634
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=634|PDF 634]] · [[camt.053#Klasifikasi dan agregat|Klasifikasi dan agregat]]
+
+**camt.053 Bank to Customer Account Statement – Entry (continued)**
+
+```text
+camt.053 Bank to Customer Account Statement – Entry (continued)
+Statement Entry
+Commission
+Waiver
+Indicator
+Optional element indicating, as a Boolean, whether the entry is exempt from commission. This element is
+not typically associated with Correspondent Banking payments
+Min 0 – Max 1
+Optional element indicating whether the underlying transaction details are provided through a
+separate message. Where the Message Name Identification represents the message used to
+provide the additional information and Message Identification specifies the reference of the
+message that provides the additional information.
+Additional
+Information
+Indicator
+Min 0 – Max 1
+Optional nested element which provides various elements to represent an aggregated
+(consolidated) original amount. Where individual transaction amounts can be represented, if
+required, within the Entry Detail set of elements.
+This element is useful to capture original amount details where they are different to the Entry,
+Amount, for example the Instructed Amount of the payment can be included, together with a
+potential Currency Exchange rate, where necessary.
+Amount
+Details
+Min 0 – Max 1
+Optional nested element to provide information on charges either pre-advised or taken from the
+entry.
+Charges
+Min 0 – Max 1
+634
+```
+
+## H0635
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=635|PDF 635]] · [[camt.053#Klasifikasi dan agregat|Klasifikasi dan agregat]]
+
+**camt.053 Bank to Customer Account Statement – Entry (continued)**
+
+```text
+camt.053 Bank to Customer Account Statement – Entry (continued)
+Statement Entry
+Optional element which may either use an external ISO Technical Input Channel code or a proprietary code
+used to represent the technical channel used to input the entry. Technical
+Input
+Channel
+Min 0 – Max 1
+Optional nested element detailing any interest accrued as part of an aggregated (consolidated) entry
+amount.
+Interest
+Min 0 – Max 1
+Optional nested element which provides details associated with a card transaction such as the
+card number, card brand etc.
+Card
+Transactions
+Min 0 – Max 1
+Additional optional nested element containing details on the entry. See dedicated section on
+Entry Details.
+Entry
+Details
+Min 0 – Max *
+Additional
+Statement
+Information
+Additional optional element to represent further information related to the account
+statement.
+Min 0 – Max 1
+635
+```
+
+## H0636
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=636|PDF 636]] · [[camt.053#Menemukan pembayaran sumber|Menemukan pembayaran sumber]]
+
+**camt.053 Bank to Customer Account Statement – Entry Details**
+
+```text
+camt.053 Bank to Customer Account Statement – Entry Details
+The Bank to Customer Statement message optional Entry Details provides a variety of nested elements to
+represent the details associated with each Entry.
+Min 0 – Max *
+Statement Entry Entry Details
+Transaction Details
+Batch
+636
+Batch provides details on batched transactions such as the total Number of Transactions
+the batched entry (sometimes referred to as a consolidated entry) represents.
+Transaction Details is a significant nested element which represents information on the
+underlying transaction.
+```
+
+## H0637
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=637|PDF 637]] · [[camt.053#Menemukan pembayaran sumber|Menemukan pembayaran sumber]]
+
+**camt.053 Bank to Customer Account Statement – Transaction Details**
+
+```text
+camt.053 Bank to Customer Account Statement – Transaction Details
+When the Bank to Customer Statement message optional Entry Details is utilized the nested Transaction
+Details element is mandatory.
+Transaction Details has a variety of nested elements closely associated with Entry level
+elements. The References element however is nested to include a variety of references
+related to the entry including for example the UETR
+Min 0 – Max *
+Statement Entry Entry Details Transaction Details
+$
+Min 1 – Max 1
+Additionally, Transaction Details also has a variety of elements capturing details from the underlying
+transaction, which amongst other business transactions includes payment transaction data. For example,
+Remittance Information and Related Parties
+References
+Min 1 – Max 1
+Amount
+Min 1 – Max 1
+Credit
+Debit
+Indicator
+Min 1 – Max 1
+Amount
+Details
+Min 0 – Max 1
+Availability
+Min 0 – Max*
+Bank
+Transaction
+Code
+Min 0 – Max 1
+Charges
+Min 0 – Max 1
+Interest
+Min 0 – Max 1
+637
+Amount element within CBPR+ allows up to 18 digits unlike the payment messages. It allows entries reported for
+non CBPR+ transactions to be reported.
+```
+
+## H0638
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=638|PDF 638]] · [[camt.053#Menemukan pembayaran sumber|Menemukan pembayaran sumber]]
+
+**camt.053 Bank to Customer Account Statement – Related Parties & Related Agents**
+
+```text
+camt.053 Bank to Customer Account Statement – Related Parties & Related Agents
+The Bank to Customer Statement message Related Parties and Related Agents represents a set of optional
+nested elements related to the underlying transaction. Where the Entry Details (the set of elements Related
+Parties/Agents belongs to) relate to a Payment, Clearing and Settlement (pacs) message, parties in the pacs
+messages can be transferred into the Cash Management (camt) message.
+These Related Parties include :
+• Instructing Party
+• Debtor
+• Debtor Account
+• Ultimate Debtor
+• Creditor
+• Creditor Account
+• Ultimate Creditor
+These Related Agents include :
+• Instructing Agent
+• Instructed Agent
+• Debtor Agent
+• Creditor Agent
+• Intermediary Agent 1
+• Intermediary Agent 2
+• Intermediary Agent 3
+Trading Party is also present in the Related Parties elements, and the following are present in the Related Agents elements:
+Receiving Agents, Delivering Agent, Issuing Agent and Settlement Place. Although these elements are not directly
+associated with a payment, as a Customer receiving a Statement related to other Business Domains e.g. a Security
+Settlement, it could be conceivable that these optional CBPR+ element may be populated
+Statement Entry Entry Details Transaction Details
+Related Agents
+Related Parties
+Min 0 – Max 1 Min 0 – Max 1
+638
+```
+
+## H0639
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=639|PDF 639]] · [[camt.053#Menemukan pembayaran sumber|Menemukan pembayaran sumber]]
+
+**camt.053 Bank to Customer Account Statement – other underlying data**
+
+```text
+camt.053 Bank to Customer Account Statement – other underlying data
+The Bank to Customer Statement message Entry Details have a number of additional elements beyond
+Related Parties and Related Agents to capture information from the underlying payment.
+Statement Entry Entry Details Transaction Details
+These are:
+• Local Instrument
+• Purpose
+• Related Remittance Information
+• Remittance Information
+• Related Dates such as the Interbank Settlement Date
+• Tax
+Remittance Information as an end-to-end element should be passed unaltered from Payment Initiation
+(pain) into the Payment, Clearing and Settlement (pacs) message and onto the Bank to CustomerAccount
+Statement (camt) The Remittance Information element is common to these message sets.
+For Payment Return (pacs.004) it is also possible to capture Return Information which
+includes:
+• The Original Bank Transaction Code of the original Entry
+• The Originator of the return from the pacs.004
+• And the Reason code.
+639
+```
+
+## H0640
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=640|PDF 640]] · [[camt.053#Menemukan pembayaran sumber|Menemukan pembayaran sumber]]
+
+**camt.053 Bank to Customer Account Statement – other underlying data (continued)**
+
+```text
+camt.053 Bank to Customer Account Statement – other underlying data (continued)
+It should also be mentioned that the Bank to Customer Statement message Entry Details have a number of
+additional elements which capture information from transactions in other business domains beyond payments,
+as well as have an element to capture Additional Transaction Information.
+Statement Entry Entry Details Transaction Details
+These are:
+• Related Quantity
+• Financial Instrument Identification
+• Corporate Action
+• Safekeeping Account
+• Cash Deposit
+• Card Transactions
+640
+```
+
+## H0641
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=641|PDF 641]] · [[camt.053#Tiga sudut|Tiga sudut]]
+
+**Index of camt.053 Use Cases**
+
+```text
+Index of camt.053 Use Cases
+Use case should be considered as a principal example whereby use case may be cross referenced
+Bank to Customer Statements
+Use Case c.53.1.a – Bank to Customer Statement produced by the Creditor Agent
+Use Case c.53.1.b – Bank to Customer Statement produced by the Debtor Agent
+Use Case c.53.1.c – Bank to Customer Statement produced by an intermediaryAgent
+Copy of Bank to Customer Statements
+Use Case c.53.2 – Bank to Customer Statement sent as an additionally copy to an authorised party
+Resent Bank to Customer Statements
+Use Case c.53.3 – Bank to Customer Statement resent a previously sent statement/s to the Account Owner
+Use Case c.53.4 – Bank to Customer Statement resent a previously sent copy statement/s to an authorised party
+Forwarding of Bank to Customer Statements
+Use Case c.53.5 – Bank to Customer Statement sent to an authorised party who forward/provides on to the Account Owner (commonly referred to as
+an account concentrating model)
+Use Case camt.060 for requesting
+a Bank to Customer statement
+641
+Use Case for copy or duplicate
+reports refer to camt.053 use cases
+```
+
+## H0642
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=642|PDF 642]] · [[camt.053#Tiga sudut|Tiga sudut]]
+
+**Bank to Customer Statement produced by the Creditor Agent**
+
+**Cara membaca kasus** · Bank penerima membuat rekening koran setelah mengkredit nasabah. Cocokkan nilai bersih dengan pokok dan biaya yang memengaruhinya.
+
+```text
+Bank to Customer Statement produced by the Creditor Agent
+pacs.008
+1 2
+pacs.008 pacs.008
+3 4
+camt.053
+Agent C processes the payment
+on Agent D
+Agent B processes the payment
+on Agent C
+1
+Debtor initiates a payment
+instruction to the Debtor Agent
+Debtor Agent (A) initiates a
+serial payment towards the
+Creditor Agent (D) using
+Agents B & C as intermediaries
+3
+4 2
+Creditor Agent credits the
+account of the Creditor
+5
+5
+Creditor Agent as the Account
+Servicer produces and sends a
+statement to either the Account
+Owner, or an authorised third
+party.
+6
+6
+A B C
+D
+Use Case c.53.1.a
+642
+```
+
+## H0643
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=643|PDF 643]] · [[camt.053#Tiga sudut|Tiga sudut]]
+
+**Bank to Customer Statement produced by the Debtor Agent**
+
+**Cara membaca kasus** · Bank pembayar melaporkan sisi debit. Tanda pada rekening pembayar berlawanan dengan penerima, tetapi nominal tidak harus sama bila ada biaya.
+
+```text
+Bank to Customer Statement produced by the Debtor Agent
+pacs.008
+1 2
+pacs.008 pacs.008
+3 4
+Agent C processes the payment
+on Agent D
+Agent B processes the payment
+on Agent C
+1
+Debtor initiates a payment
+instruction to the Debtor Agent
+Debtor Agent (A) initiates a
+serial payment towards the
+Creditor Agent (D) using
+Agents B & C as intermediaries
+3
+4 2
+Creditor Agent credits the
+account of the Creditor
+5
+5
+Debtor Agent as the Account
+Servicer produces and sends a
+statement to either the Account
+Owner, or an authorised third
+party.
+6
+camt.053
+6
+B C D
+A
+Use Case c.53.1.b
+643
+```
+
+## H0644
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=644|PDF 644]] · [[camt.053#Tiga sudut|Tiga sudut]]
+
+**Bank to Customer Statement produced by an intermediary Agent**
+
+**Cara membaca kasus** · Bank perantara menjadi pengelola bagi bank lain. Laporan ini dapat membuktikan mutasi antarbank tanpa memberi bukti akhir untuk rekening toko.
+
+```text
+Bank to Customer Statement produced by an intermediary Agent
+pacs.008
+1 2
+pacs.008 pacs.008
+3 4
+Agent C processes the payment
+on Agent D
+Agent B processes the payment
+on Agent C
+1
+Debtor initiates a payment
+instruction to the Debtor Agent
+Debtor Agent (A) initiates a
+serial payment towards the
+Creditor Agent (D) using
+Agents B & C as intermediaries
+3
+4 2
+Creditor Agent credits the
+account of the Creditor
+5
+5
+Intermediary Agent as the
+Account Servicer produces and
+sends a statement to either the
+Account Owner, or an
+authorised third party.
+6
+camt.053
+6
+C D A B
+Use Case c.53.1.c
+644
+```
+
+## H0645
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=645|PDF 645]] · [[camt.053#Empat penerima|Empat penerima]]
+
+**Bank to Customer Statement sent as an additionally copy to an authorised party**
+
+**Cara membaca kasus** · Pemilik mendapat laporan dan pihak berwenang mendapat salinan tambahan. Identifikasi COPY dan periksa hak penerima tambahan.
+
+```text
+Bank to Customer Statement sent as an additionally copy to an authorised party
+pacs.008
+1 2
+pacs.008 pacs.008
+3 4
+camt.053
+Agent C processes the payment
+on Agent D
+Agent B processes the payment
+on Agent C
+1
+Debtor initiates a payment
+instruction to the Debtor Agent
+Debtor Agent (A) initiates a
+serial payment towards the
+Creditor Agent (D) using
+Agents B & C as intermediaries
+3
+4 2
+Creditor Agent credits the
+account of the Creditor
+5
+5
+Creditor Agent as the Account Servicer
+produces and sends a statement to the
+Account Owner.
+6
+6
+camt.053
+7
+Creditor Agent as the Account Servicer
+sends an additional copy of the
+statement to an authorised third part.
+COPY is populated in the Copy
+Duplicate Indicator element within the
+Bank to Customer Statement message
+(camt.053)
+7
+C A B
+D
+Use Case c.53.2
+645
+```
+
+## H0646
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=646|PDF 646]] · [[camt.053#Empat penerima|Empat penerima]]
+
+**Bank to Customer Statement resent a previously sent statement/s to the Account Owner**
+
+**Cara membaca kasus** · Pemilik meminta ulang rekening koran lama. Tandai DUPL dan cocokkan identitas laporan tanpa membukukan ulang.
+
+```text
+Bank to Customer Statement resent a previously sent statement/s to the
+Account Owner
+pacs.008
+1 2
+pacs.008 pacs.008
+3 4
+camt.053
+Agent C processes the payment
+on Agent D
+Agent B processes the payment
+on Agent C
+1
+Debtor initiates a payment
+instruction to the Debtor Agent
+Debtor Agent (A) initiates a
+serial payment towards the
+Creditor Agent (D) using
+Agents B & C as intermediaries
+3
+4
+2 Creditor Agent credits the
+account of the Creditor
+5
+5
+Creditor Agent as the Account
+Servicer produces and sends a
+statement to the Account
+Owner.
+6
+6
+camt.053
+8
+Creditor Agent as the Account Servicer
+re-sends a duplicate statement to the
+account owner. DUPL is populated in
+the Copy Duplicate Indicator element
+within the Bank to Customer Statement
+message (camt.053)
+8
+Creditor as the Account Owner
+requests a previously sent statement
+message/s to be resent to them.
+7
+C A B
+D
+7
+Use Case c.53.3
+646
+```
+
+## H0647
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=647|PDF 647]] · [[camt.053#Empat penerima|Empat penerima]]
+
+**Bank to Customer Statement resent a previously sent copy statement/s to an authorised party**
+
+**Cara membaca kasus** · Penerima tambahan meminta duplikat salinannya. CODU menjelaskan keduanya, yaitu riwayat salinan dan pengiriman ulang.
+
+```text
+Bank to Customer Statement resent a previously sent copy statement/s to an
+authorised party
+pacs.008
+1 2
+pacs.008 pacs.008
+3 4
+camt.053
+Agent C processes the payment
+on Agent D
+Agent B processes the payment
+on Agent C
+1
+Debtor initiates a payment
+instruction to the Debtor Agent
+Debtor Agent (A) initiates a
+serial payment towards the
+Creditor Agent (D) using
+Agents B & C as intermediaries
+3
+4
+2 Creditor Agent credits the
+account of the Creditor
+5
+5
+Creditor Agent as the Account
+Servicer produces and sends a
+statement to an authorised
+third part.
+6
+6
+camt.053
+8
+Creditor Agent as the Account Servicer
+re-sends a duplicate statement to the
+authorised third party. CODU is
+populated in the Copy Duplicate
+Indicator element within the Bank to
+Customer Statement message
+(camt.053)
+8
+Authorised third party requests a
+previously sent statement message/s to
+be resent to them.
+7
+A B C D
+7
+Use Case c.53.4
+647
+```
+
+## H0648
+
+[[ISO 20022_Programme_UHB_SR2026_FinalEdition v2.0.pdf#page=648|PDF 648]] · [[camt.053#Empat penerima|Empat penerima]]
+
+**Bank to Customer Statement sent to an authorised party who forward/provides on to the Account Owner (commonly referred to as an account concentrating model)**
+
+**Cara membaca kasus** · Pihak berwenang menerima statement lalu meneruskan isinya ke pemilik, mungkin lewat kanal lain. Catat perbedaan penerima teknis dan pengguna akhir informasi.
+
+```text
+Bank to Customer Statement sent to an authorised party who forward/provides on to
+the Account Owner (commonly referred to as an account concentrating model)
+pacs.008
+1 2
+pacs.008
+3
+Agent B processes the payment
+on Agent C
+1
+Debtor initiates a payment
+instruction to the Debtor Agent
+Debtor Agent (A) initiates a
+serial payment towards the
+Creditor Agent (C) using
+Agents as an intermediary
+3
+4
+2
+Creditor Agent credits the
+account of the Creditor
+4
+Creditor Agent as the Account
+Servicer produces and sends a
+statement to an authorised
+third part.
+5
+5
+Authorised third part provides statement
+information to the Account Owner.
+Which could be the forwarded
+Camt.053 statement or the details via
+an alternative channel (e.g. host to host
+file, GUI etc.)
+6
+camt.053
+6
+A B
+C
+Use Case c.53.5
+648
+```
